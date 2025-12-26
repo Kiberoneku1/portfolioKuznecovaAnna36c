@@ -1,0 +1,689 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кузнецова Анна — Новогоднее Портфолио</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f0f8ff;
+      --bg-alt: #e6f7ff;
+      --text: #1a1a2e;
+      --text-light: #4a4a68;
+      --accent: #d42d27;
+      --card-bg: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.15);
+      --border: #d0e0e0;
+      --snow: #ffffff;
+    }
+
+    .dark-theme {
+      --bg: #0c1427;
+      --bg-alt: #121e33;
+      --text: #e0f0ff;
+      --text-light: #a0c0e0;
+      --accent: #ff4d4d;
+      --card-bg: #1a2a45;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --border: #2a3a55;
+      --snow: #f0f8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Снег */
+    .snowflakes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .snowflake {
+      position: absolute;
+      background: var(--snow);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid var(--snow);
+      border-radius: 5px;
+      width: 40px;
+      height: 40px;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: var(--snow);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d4a82, #d42d27);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--snow);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--snow);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+    }
+
+    .logo::before {
+      content: "🎄 ";
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--snow);
+      font-weight: 600;
+      position: relative;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .theme-toggle {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid var(--snow);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--snow);
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(15deg);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .hero::before, .hero::after {
+      content: "❄";
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.7;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .hero::before {
+      top: -15px;
+      left: 5%;
+    }
+
+    .hero::after {
+      bottom: -15px;
+      right: 5%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin: 1rem 0;
+      color: var(--accent);
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      background: linear-gradient(to right, #d42d27, #0d4a82);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      max-width: 100%;
+      margin: 0 auto 1.5rem;
+      font-weight: 500;
+    }
+
+    .hero-media {
+      width: 100%;
+      max-width: 500px;
+      margin: 1.5rem auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px var(--shadow);
+      border: 3px solid var(--snow);
+    }
+
+    .hero-media img, .hero-media video {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .section {
+      margin-bottom: 2.8rem;
+      position: relative;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      border-radius: 3px;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      text-align: center;
+      position: relative;
+      padding: 0 0 0.7rem;
+      font-weight: 800;
+    }
+
+    .section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      box-shadow: 0 5px 18px var(--shadow);
+      animation: fadeInUp 0.7s ease forwards;
+      opacity: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, #d42d27, #0d4a82);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      margin: 0.5rem 0;
+      padding-left: 1.3rem;
+      position: relative;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #0d4a82, #121e33);
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--snow);
+      font-size: 0.95rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    footer p {
+      margin: 0.3rem 0;
+    }
+
+    /* Mobile-specific styles */
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-alt);
+        border-top: 1px solid var(--border);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+        z-index: 999;
+      }
+
+      nav.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      nav ul {
+        flex-direction: column;
+        padding: 1.2rem 0;
+        gap: 0.8rem;
+        align-items: center;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .menu-toggle.open span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+      
+      .menu-toggle.open span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.open span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .section h2 {
+        font-size: 1.6rem;
+      }
+
+      .card {
+        padding: 1.3rem;
+      }
+
+      .theme-toggle {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+      }
+
+      .card li {
+        font-size: 0.9rem;
+        padding-left: 1.2rem;
+      }
+
+      footer {
+        padding: 1.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <header>
+    <div class="logo">Кузнецова Анна</div>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#dreams">Мечты</a></li>
+        <li><a href="#projects">Проекты</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>🎄 Новогоднее Портфолио</h1>
+      <p>14 лет • Каменск-Уральский • Ученица школы программирования KIBERone</p>
+      <div class="hero-media">
+        <video autoplay muted loop playsinline poster="hero.png">
+          <source src="video.mp4" type="video/mp4">
+          <img src="hero.png" alt="Новогодний герой">
+        </video>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>✨ Обо мне</h2>
+      <div class="card">
+        <p>Я увлечённая разработчица игр, дизайнер и технический энтузиаст. Мне нравится не просто кодить, а <strong>создавать волшебные миры</strong>, в которые хочется погружаться. Мечтаю работать в игровой индустрии — будь то инди-студия, крупная компания или даже своя команда.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>🎁 Геймдев-навыки</h2>
+      <div class="skills-grid">
+        <div class="card" style="animation-delay: 0.1s;">
+          <h3><i class="fas fa-gamepad"></i> Игровые движки</h3>
+          <ul>
+            <li>Godot (GDScript)</li>
+            <li>Unity (C#)</li>
+            <li>Unreal Engine (Blueprints, C++)</li>
+          </ul>
+        </div>
+        <div class="card" style="animation-delay: 0.2s;">
+          <h3><i class="fas fa-code"></i> Языки</h3>
+          <ul>
+            <li>C#, C++, Python</li>
+            <li>JavaScript, Go, Java</li>
+            <li>GDScript, PHP, SQL</li>
+          </ul>
+        </div>
+        <div class="card" style="animation-delay: 0.3s;">
+          <h3><i class="fas fa-palette"></i> Дизайн и арт</h3>
+          <ul>
+            <li>Figma — интерфейсы</li>
+            <li>Photoshop — текстуры</li>
+            <li>Blender — 3D-модели</li>
+          </ul>
+        </div>
+        <div class="card" style="animation-delay: 0.4s;">
+          <h3><i class="fas fa-robot"></i> Дополнительно</h3>
+          <ul>
+            <li>Telegram-боты</li>
+            <li>Английский язык</li>
+            <li>Основы нейросетей</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="dreams" class="section">
+      <h2>🌟 Мечты</h2>
+      <div class="card">
+        <ul>
+          <li>Создать свою <strong>инди-игру</strong>, которая тронет сердца игроков</li>
+          <li>Работать в команде над AAA-проектом</li>
+          <li>Зарабатывать на любимом деле и завести <strong>добрую собаку</strong> 🐕</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>🎇 Проекты</h2>
+      <div class="card">
+        <p>Здесь будут мои игры и творческие работы! Следите за обновлениями.</p>
+        <p>Пока вы можете посмотреть <strong>hero.png</strong> и <strong>video.mp4</strong> — это мои первые шаги в создании игровых миров!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Кузнецова Анна — Создатель сайта</p>
+    <p>Портфолио ученика школы программирования KIBERone</p>
+    <p>С Новым Годом! 🎅</p>
+  </footer>
+
+  <script>
+    // Создание снега
+    function createSnowflakes() {
+      const snowflakes = document.getElementById('snowflakes');
+      snowflakes.innerHTML = '';
+      const flakesCount = window.innerWidth < 600 ? 25 : window.innerWidth < 768 ? 40 : 70;
+      
+      for (let i = 0; i < flakesCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        
+        // Случайный размер
+        const size = Math.random() * 5 + 2;
+        snowflake.style.width = `${size}px`;
+        snowflake.style.height = `${size}px`;
+        
+        // Случайная позиция
+        snowflake.style.left = `${Math.random() * 100}vw`;
+        
+        // Случайная прозрачность
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        // Случайная скорость падения
+        const duration = Math.random() * 8 + 6;
+        snowflake.style.animationDuration = `${duration}s`;
+        
+        // Случайная задержка
+        snowflake.style.animationDelay = `${Math.random() * 5}s`;
+        
+        snowflakes.appendChild(snowflake);
+      }
+    }
+
+    // Переключение темы
+    const themeToggle = document.getElementById('themeToggle');
+    const icon = themeToggle.querySelector('i');
+    const menuToggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+
+    // Проверяем сохранённую тему
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-theme');
+      icon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-theme');
+      if (document.body.classList.contains('dark-theme')) {
+        localStorage.setItem('theme', 'dark');
+        icon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        localStorage.setItem('theme', 'light');
+        icon.classList.replace('fa-sun', 'fa-moon');
+      }
+      createSnowflakes();
+    });
+
+    // Mobile menu toggle
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('open');
+      nav.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          // Close mobile menu
+          menuToggle.classList.remove('open');
+          nav.classList.remove('active');
+          
+          // Smooth scroll
+          const headerOffset = 70;
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && nav.classList.contains('active')) {
+        menuToggle.classList.remove('open');
+        nav.classList.remove('active');
+      }
+    });
+
+    // Анимация при прокрутке
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.style.animationPlayState = 'paused';
+      observer.observe(card);
+    });
+
+    // Инициализация
+    window.addEventListener('load', createSnowflakes);
+    window.addEventListener('resize', createSnowflakes);
+    
+    // Close mobile menu on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        menuToggle.classList.remove('open');
+        nav.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
+```
